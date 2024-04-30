@@ -37,7 +37,6 @@ the feature that you are working on.
 ```
 cd $KUBEPLUS_HOME/mutating-webhook
 export GO111MODULE=on; go get github.com/googleapis/gnostic@v0.4.0
-export GO111MODULE=on; CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o crd-hook
 ./build-artifact.sh latest
 docker images
 ```
@@ -73,17 +72,18 @@ docker images
 
 ## Install KubePlus
 ```
+cd $KUBEPLUS_HOME
 export KUBEPLUS_NS=default
 apiserver=`./parse-api-server-url.sh`
 python3 provider-kubeconfig.py -s $apiserver create $KUBEPLUS_NS
 ```
 
 Check $KUBEPLUS_HOME/deploy/kubeplus-chart/values.yaml to find the variable names representing the various KubePlus component containers.
-When installing KubePlus chart, override appropriate container that you built. For example, if you modified mutating-webhook,
+When installing the KubePlus chart, override the appropriate container that you built. For example, if you modify mutating-webhook,
 the `helm install` command will be:
 
 ```
-helm install kubeplus ./deploy/kubeplus-chart --set MUTATING_WEBHOOK=gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest
+helm install kubeplus $KUBEPLUS_HOME/deploy/kubeplus-chart --set MUTATING_WEBHOOK=gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest
 ```
 
 ## Run tests
@@ -96,3 +96,4 @@ Once KubePlus is up, run the tests:
 cd $KUBEPLUS_HOME/tests
 python3 -m unittest -v tests
 ```
+If tests pass, send a PR for your feature. Make sure to create a GitHub issue first and link it in the commit message.
