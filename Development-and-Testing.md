@@ -6,7 +6,10 @@ Install the latest versions of the following tools:
 * kubectl
 * minikube
 
-Install Golang at /usr/local/go
+Install Golang at /usr/local/go.
+
+The ideal development machine is a Ubuntu VM with approximately 8 GB of memory and about 16 GB of disk.
+For example, an Amazon EC2 t2.medium instance with the latest Ubuntu AMI and 16 GB of disk space.
 
 ## Setup Paths
 If you are on Ubuntu/Mac OS use $HOME in the below commands; if you are on Windows use %HOME%:
