@@ -2,7 +2,9 @@ KubePlus chart before 4.0.0 defined KubePlus's built-in CRDs (ResourceCompositio
 
 In KubePlus chart 4.0.0, we have moved the built-in CRDs to the "crds" folder inside the chart. This ensures that the CRDs are not deleted on KubePlus upgrade (Helm does not delete the CRDs defined in the "crds" folder).
 
-If you are on KubePlus version < 4.0.0, here are the steps to migrate it.
+Here are the steps to test the migration functionality:
+
+Install KubePlus version < 4.0.0
 
 `helm install kubeplus "https://github.com/cloud-ark/operatorcharts/blob/master/kubeplus-chart-3.0.47.tgz?raw=true" --kubeconfig=kubeplus-saas-provider.json -n $KUBEPLUS_NS` 
 
@@ -25,6 +27,6 @@ Upgrade KubePlus:
 `helm upgrade kubeplus "https://github.com/cloud-ark/operatorcharts/blob/master/kubeplus-chart-4.0.0.tgz?raw=true"  -n $KUBEPLUS_NS --kubeconfig=kubeplus-saas-provider.json`
 
 Once the KubePlus Pod is running:
-- verify that "helloworldservices" can be queried
+- verify that the previously created HelloWorldService instance is still present 
 - verify that a new HelloWorldService instance can be created
 - verify that HelloWorldService instances can be deleted
