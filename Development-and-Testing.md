@@ -40,7 +40,8 @@ to see the image tags that will be created. Feel free to modify the build script
 as appropriate. Note that when building a component to test local changes, pass "latest" as the parameter
 to the build script. The build script only tries to push images to KubePlus's public image registry, which
 are *not* tagged as "latest". So when you test your local changes, pass the "latest" parameter to the build script.
-This will ensure that images tagged as "latest" will be created.
+This will ensure that images tagged as "latest" will be created, and the build script will not try to push the image
+to the public registry.
 
 ## Build components
 Here are the steps to build various components. Build the appropriate component corresponding to
