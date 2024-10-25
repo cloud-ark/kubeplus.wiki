@@ -77,7 +77,7 @@ docker images
 ```
 cd $KUBEPLUS_HOME
 export KUBEPLUS_NS=default
-apiserver=`./parse-api-server-url.sh`
+apiserver=`kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'`
 python3 provider-kubeconfig.py -s $apiserver create $KUBEPLUS_NS
 ```
 
