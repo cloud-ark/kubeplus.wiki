@@ -31,10 +31,20 @@ minikube start
 eval $(minikube docker-env)
 ```
 
+## Development and testing procedure
+You must deploy KubePlus with Docker images built with your local changes to test your local changes.
+For this, build the appropriate component and then deploy KubePlus using the Helm install command,
+where the built component's image is passed in as a parameter to the Helm install command.
+For building each component, a build script is provided in the appropriate folder. Check the build script
+to see the image tags that will be created. Feel free to modify the build script to change the image tags
+as appropriate. Note that when building a component to test local changes, pass "latest" as the parameter
+to the build script. The build script only tries to push images to KubePlus's public image registry, which
+are *not* tagged as "latest". So when you test your local changes, pass the "latest" parameter to the build script.
+This will ensure that images tagged as "latest" will be created.
+
 ## Build components
 Here are the steps to build various components. Build the appropriate component corresponding to
 the feature that you are working on.
-
 
 ### mutating-webhook
 ```
@@ -74,6 +84,8 @@ docker images
 ```
 
 ## Install KubePlus
+Install KubePlus with the image of the latest components.
+
 ```
 cd $KUBEPLUS_HOME
 export KUBEPLUS_NS=default
