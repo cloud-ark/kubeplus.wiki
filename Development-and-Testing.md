@@ -91,12 +91,24 @@ Install KubePlus with the image of the latest components.
 cd $KUBEPLUS_HOME
 export KUBEPLUS_NS=default
 apiserver=`kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}'`
+pip3 install pyyaml
 python3 provider-kubeconfig.py -s $apiserver create $KUBEPLUS_NS
 ```
 
 Check $KUBEPLUS_HOME/deploy/kubeplus-chart/values.yaml to find the variable names representing the various KubePlus component containers.
-When installing the KubePlus chart, override the appropriate container that you built. For example, if you modify mutating-webhook,
-the `helm install` command will be:
+When installing the KubePlus chart, override the appropriate container that you built. The variable names for different KubePlus components are as follows:
+
+```
+MUTATING_WEBHOOK
+WEBHOOK_INIT_CONTAINER
+CRD_REGISTRATION_HELPER
+PLATFORM_OPERATOR
+CONSUMERUI
+HELMER
+RESOURCE_CLEANER
+```
+
+For example, if you modify mutating-webhook, the `helm install` command will be:
 
 ```
 helm install kubeplus $KUBEPLUS_HOME/deploy/kubeplus-chart --set MUTATING_WEBHOOK=gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest
