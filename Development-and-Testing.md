@@ -111,7 +111,7 @@ RESOURCE_CLEANER
 For example, if you modify mutating-webhook, the `helm install` command will be:
 
 ```
-helm install kubeplus $KUBEPLUS_HOME/deploy/kubeplus-chart --set MUTATING_WEBHOOK=gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest
+helm install --set MUTATING_WEBHOOK=gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest kubeplus $KUBEPLUS_HOME/deploy/kubeplus-chart 
 ```
 
 ## Run tests
