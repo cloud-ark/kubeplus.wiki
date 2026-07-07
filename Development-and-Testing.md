@@ -25,7 +25,7 @@ export PATH=$PATH:/usr/local/go/bin
 Suppose you are working on some feature. Here are the steps of how to test it locally.
 
 ## Start test cluster
-Start the minikube cluster and connect your Docker cli to the Docker daemon on minikube
+Start the minikube cluster and connect your Docker cli to the Docker daemon on minikube.
 ```
 minikube start
 eval $(minikube docker-env)
@@ -95,8 +95,8 @@ pip3 install pyyaml
 python3 provider-kubeconfig.py -s $apiserver create $KUBEPLUS_NS
 ```
 
-Check $KUBEPLUS_HOME/deploy/kubeplus-chart/values.yaml to find the variable names representing the various KubePlus component containers.
-When installing the KubePlus chart, override the appropriate container that you built. The variable names for different KubePlus components are as follows:
+Check $KUBEPLUS_HOME/deploy/kubeplus-chart/values.yaml to find the variable names representing the various KubePlus containers.
+When installing the KubePlus chart, override the value for the appropriate container that you built. The variable names for different KubePlus components are as follows:
 
 ```
 MUTATING_WEBHOOK
@@ -108,7 +108,7 @@ HELMER
 RESOURCE_CLEANER
 ```
 
-For example, if you modify mutating-webhook, the `helm install` command will be:
+For example, if you modify mutating-webhook and build a new container for mutating webhook (using "./build-artifact.sh versioned"), then the built image will be tagged "gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest". In order to test the new code, you should use this image when deploying KubePlus. Also, you should install the locally available KubePlus chart (available in deploy/kubeplus-chart folder in your cloned kubeplus repository). So the `helm install` command will look like:
 
 ```
 helm install --set MUTATING_WEBHOOK=gcr.io/cloudark-kubeplus/pac-mutating-admission-webhook:latest kubeplus $KUBEPLUS_HOME/deploy/kubeplus-chart --kubeconfig=kubeplus-saas-provider.json -n $KUBEPLUS_NS
